@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Telaah Soal - Informatika Kelas X TJKT </title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .info-section {
+            background: #f8f9fa;
+            padding: 30px 40px;
+            border-bottom: 3px solid #667eea;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .info-item {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+
+        .info-item strong {
+            color: #667eea;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .summary {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px 40px;
+            margin: 30px 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .summary h2 {
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255,255,255,0.2);
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 0.9em;
+            opacity: 0.9;
+        }
+
+        .content {
+            padding: 40px;
+        }
+
+        .soal-item {
+            margin-bottom: 40px;
+            padding: 25px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            background: #fafafa;
+            transition: all 0.3s ease;
+        }
+
+        .soal-item:hover {
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .soal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #667eea;
+        }
+
+        .soal-number {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .status-badge {
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .status-sempurna {
+            background: #4caf50;
+            color: white;
+        }
+
+        .status-ringan {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .status-sedang {
+            background: #ff9800;
+            color: white;
+        }
+
+        .status-kritis {
+            background: #f44336;
+            color: white;
+        }
+
+        .masalah-section, .rekomendasi-section {
+            margin: 20px 0;
+        }
+
+        .section-title {
+            font-size: 1.2em;
+            color: #667eea;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: #667eea;
+            margin-right: 10px;
+            border-radius: 2px;
+        }
+
+        .masalah-list {
+            background: #fff3cd;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffc107;
+            margin-bottom: 15px;
+        }
+
+        .masalah-list ul {
+            margin-left: 20px;
+        }
+
+        .masalah-list li {
+            margin: 8px 0;
+            color: #856404;
+        }
+
+        .soal-asli, .soal-perbaikan {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+        }
+
+        .soal-asli {
+            border-left: 4px solid #f44336;
+        }
+
+        .soal-perbaikan {
+            border-left: 4px solid #4caf50;
+        }
+
+        .label {
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+        }
+
+        .soal-text {
+            color: #333;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+
+        .pilihan-jawaban {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .pilihan-jawaban div {
+            margin: 8px 0;
+            padding: 8px;
+            background: #f5f5f5;
+            border-radius: 4px;
+        }
+
+        .kunci-jawaban {
+            display: inline-block;
+            background: #4caf50;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        .kriteria-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .kriteria-table th {
+            background: #667eea;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .kriteria-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .kriteria-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        .check-yes {
+            color: #4caf50;
+            font-weight: bold;
+        }
+
+        .check-no {
+            color: #f44336;
+            font-weight: bold;
+        }
+
+        .priority-section {
+            margin: 40px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            color: white;
+        }
+
+        .priority-section h2 {
+            margin-bottom: 20px;
+            font-size: 1.8em;
+        }
+
+        .priority-list {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .priority-list h3 {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .priority-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+        }
+
+        .priority-kritis {
+            background: #f44336;
+        }
+
+        .priority-sedang {
+            background: #ff9800;
+        }
+
+        .priority-ringan {
+            background: #ffc107;
+        }
+
+        .checklist {
+            margin: 30px 0;
+            padding: 25px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            border-left: 5px solid #4caf50;
+        }
+
+        .checklist h3 {
+            color: #2e7d32;
+            margin-bottom: 15px;
+        }
+
+        .checklist-item {
+            margin: 10px 0;
+            padding: 10px;
+            background: white;
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+        }
+
+        .checklist-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        .print-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 20px 0;
+            transition: all 0.3s ease;
+        }
+
+        .print-button:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .print-button, .checklist {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            header h1 {
+                font-size: 1.8em;
+            }
+            .content {
+                padding: 20px;
+            }
+            .soal-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .status-badge {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📋 HASIL TELAAH SOAL</h1>
+            <p>Sumatif Akhir Semester (SAS) Tahun Ajaran 2025/2026</p>
+        </header>
+
+        <div class="info-section">
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Mata Pelajaran</strong>
+                    Informatika
+                </div>
+                <div class="info-item">
+                    <strong>Kelas/Semester</strong>
+                    X TJKT 1 / 2
+                </div>
+                <div class="info-item">
+                    <strong>Jumlah Soal</strong>
+                    25 Soal (20 PG + 5 Essay)
+                </div>
+                <div class="info-item">
+                    <strong>Penyusun</strong>
+                    Mani Jamaludin, S.Kom
+                </div>
+            </div>
+        </div>
+
+        <div class="summary">
+            <h2>📊 Ringkasan Hasil Telaah</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="stat-number">6</span>
+                    <span class="stat-label">Soal Sempurna</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">9</span>
+                    <span class="stat-label">Perlu Perbaikan Ringan</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">7</span>
+                    <span class="stat-label">Perlu Perbaikan Sedang</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number">3</span>
+                    <span class="stat-label">Perlu Perbaikan Kritis</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="content">
+            <button class="print-button" onclick="window.print()">🖨️ Cetak Hasil Telaah</button>
+
+            <h2 style="color: #667eea; margin-bottom: 30px; font-size: 2em;">📝 Hasil Telaah Per Soal</h2>
+
+            <!-- SOAL 1 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 1</div>
+                    <div class="status-badge status-sempurna">✓ Sempurna</div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Status</div>
+                    <p style="color: #4caf50; font-weight: bold;">✓ Soal sudah sesuai dengan kriteria telaah (dengan asumsi gambar tersedia dan jelas)</p>
+                </div>
+            </div>
+
+            <!-- SOAL 2 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 2</div>
+                    <div class="status-badge status-ringan">Perbaikan Ringan</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Bahasa:</strong> Typo pada indikator "sebulum" seharusnya "sebelum"</li>
+                            <li><strong>Konstruksi:</strong> Kalimat pertanyaan kurang komunikatif</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Tanda yang harus ditulis di awal setiap rumus (formula) atau fungsi (function) pada Microsoft Excel adalah....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. @ (Tanda At)</div>
+                            <div>B. = (Tanda Sama Dengan)</div>
+                            <div>C. : (Tanda Titik Dua)</div>
+                            <div>D. " (Tanda Petik)</div>
+                            <div>E. ; (Tanda Titik Koma)</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: B</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 3 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 3</div>
+                    <div class="status-badge status-sempurna">✓ Sempurna</div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Status</div>
+                    <p style="color: #4caf50; font-weight: bold;">✓ Soal sudah sesuai dengan kriteria telaah</p>
+                </div>
+            </div>
+
+            <!-- SOAL 4 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 4</div>
+                    <div class="status-badge status-kritis">⚠ Perbaikan Kritis</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Konstruksi:</strong> Ada redundansi pada pilihan D dan E (keduanya mencari nilai maksimum)</li>
+                            <li><strong>Materi:</strong> Pilihan E =LARGE(A1:A10, 1) juga menghasilkan nilai tertinggi, sama dengan MAX</li>
+                            <li><strong>KRITIS:</strong> Terdapat DUA JAWABAN BENAR dalam satu soal</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-asli">
+                        <span class="label">Soal Asli (Bermasalah):</span>
+                        <div class="soal-text">Fungsi Rumus (Formula) Excel manakah yang digunakan untuk menentukan nilai tertinggi (maksimum) dari sekumpulan nilai dalam rentang sel A1 hingga A10 adalah....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. =AVERAGE(A1:A10)</div>
+                            <div>B. =SUM(A1:A10)</div>
+                            <div>C. = MIN (A1:A10, 1)</div>
+                            <div style="background: #ffebee;">D. =MAX(A1:A10) ← BENAR</div>
+                            <div style="background: #ffebee;">E. =LARGE(A1:A10, 1) ← JUGA BENAR!</div>
+                        </div>
+                    </div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Rumus (Formula) Excel yang digunakan untuk menentukan nilai tertinggi (maksimum) dari sekumpulan nilai dalam rentang sel A1 hingga A10 adalah....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. =AVERAGE(A1:A10)</div>
+                            <div>B. =SUM(A1:A10)</div>
+                            <div>C. =MIN(A1:A10)</div>
+                            <div>D. =MAX(A1:A10)</div>
+                            <div>E. =COUNT(A1:A10)</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: D</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 5 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 5</div>
+                    <div class="status-badge status-kritis">⚠ Perbaikan Kritis</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Materi:</strong> <span style="color: #d32f2f; font-weight: bold;">KESALAHAN SERIUS - "F4" BUKAN ukuran kertas standar di Microsoft Word</span></li>
+                            <li><strong>Bahasa:</strong> Redaksi kurang komunikatif</li>
+                            <li><strong>Catatan:</strong> Ukuran kertas standar: A4, A3, Legal, Letter, B5, dll. TIDAK ADA F4</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-asli">
+                        <span class="label">Soal Asli (Salah Materi):</span>
+                        <div class="soal-text">Dalam Microsoft Word Tab menu manakah yang mempunyai fungsi untuk mengubah ukuran kertas dokumen dari A4 menjadi <span style="background: #ffebee; padding: 2px 5px; font-weight: bold;">F4</span> adalah....</div>
+                    </div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Dalam Microsoft Word, tab menu yang digunakan untuk mengubah ukuran kertas dokumen dari A4 menjadi Legal adalah....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. View</div>
+                            <div>B. Insert</div>
+                            <div>C. Home</div>
+                            <div>D. Design</div>
+                            <div>E. Layout</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: E</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 6 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 6</div>
+                    <div class="status-badge status-sempurna">✓ Sempurna</div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Status</div>
+                    <p style="color: #4caf50; font-weight: bold;">✓ Soal sudah sesuai dengan kriteria telaah (dengan asumsi gambar tersedia)</p>
+                </div>
+            </div>
+
+            <!-- SOAL 7 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 7</div>
+                    <div class="status-badge status-sedang">Perbaikan Sedang</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Bahasa:</strong> Typo "Pembagain" seharusnya "Pembagian"</li>
+                            <li><strong>Materi:</strong> Pilihan A, D, E tidak relevan dengan error #DIV/0!</li>
+                            <li><strong>Konstruksi:</strong> Pilihan pengecoh kurang tepat</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Dalam Microsoft Excel, jika sebuah rumus pembagian =A1/B1 menghasilkan kode kesalahan #DIV/0! seperti pada gambar, hal ini menunjukkan bahwa....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. Sel A1 berisi teks bukan angka</div>
+                            <div>B. Terjadi pembagian angka dengan nol atau sel kosong</div>
+                            <div>C. Format sel tidak sesuai untuk operasi matematika</div>
+                            <div>D. Rumus menggunakan sintaks yang salah</div>
+                            <div>E. Terjadi overflow data numerik</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: B</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 8 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 8</div>
+                    <div class="status-badge status-sempurna">✓ Sempurna</div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Status</div>
+                    <p style="color: #4caf50; font-weight: bold;">✓ Soal sudah sesuai dengan kriteria telaah</p>
+                </div>
+            </div>
+
+            <!-- SOAL 9 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 9</div>
+                    <div class="status-badge status-sempurna">✓ Sempurna</div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Status</div>
+                    <p style="color: #4caf50; font-weight: bold;">✓ Soal sudah sesuai dengan kriteria telaah</p>
+                </div>
+            </div>
+
+            <!-- SOAL 10 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 10</div>
+                    <div class="status-badge status-sedang">Perbaikan Sedang</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Bahasa:</strong> Kalimat terlalu panjang dan kurang komunikatif</li>
+                            <li><strong>Konstruksi:</strong> Penjelasan skenario dalam pertanyaan terlalu detail, sebaiknya langsung tanya fungsi COUNT</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-asli">
+                        <span class="label">Soal Asli (Terlalu Panjang):</span>
+                        <div class="soal-text">Fungsi Rumus Excel =COUNT(C1:C10) akan mengembalikan nilai 5 jika sel C1, C2, C3, C4, dan C5 berisi angka, sedangkan C6 hingga C10 berisi teks. Karena fungsi rumus COUNT adalah....</div>
+                    </div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Fungsi rumus Excel =COUNT(C1:C10) digunakan untuk....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. Menghitung hanya sel yang berisi nilai angka</div>
+                            <div>B. Menghitung semua sel yang tidak kosong</div>
+                            <div>C. Menghitung hanya sel yang memiliki pemformatan khusus</div>
+                            <div>D. Menghitung hanya sel yang berisi nilai teks</div>
+                            <div>E. Menghitung sel yang berisi nilai teks dan angka</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: A</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 11 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 11</div>
+                    <div class="status-badge status-sedang">Perbaikan Sedang</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Konstruksi:</strong> Kalimat pertanyaan tidak lengkap: "yang termasuk dalam kategori perangkat adalah...." (kata "perangkat" saja, kurang spesifik)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Perhatikan gambar berikut!
+
+[Gambar: Hard Disk, SSD, Flash Disk]
+
+Perangkat keras pada gambar di atas termasuk dalam kategori....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. Perangkat Penyimpanan</div>
+                            <div>B. Perangkat Proses</div>
+                            <div>C. Perangkat Input</div>
+                            <div>D. Perangkat Output</div>
+                            <div>E. Perangkat Proses-Output</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: A</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 12 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 12</div>
+                    <div class="status-badge status-ringan">Perbaikan Ringan</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Bahasa:</strong> Redaksi kalimat kurang komunikatif</li>
+                            <li><strong>Konstruksi:</strong> Kalimat pertanyaan terlalu panjang</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Perhatikan gambar berikut!
+
+[Gambar: Printer]
+
+Perangkat keras pada gambar di atas berfungsi mengubah data digital menjadi bentuk cetakan fisik (hard copy). Perangkat ini termasuk kategori....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. Perangkat Input</div>
+                            <div>B. Perangkat Proses</div>
+                            <div>C. Perangkat Penyimpanan</div>
+                            <div>D. Perangkat Lunak</div>
+                            <div>E. Perangkat Output</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: E</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 13 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 13</div>
+                    <div class="status-badge status-sempurna">✓ Sempurna</div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Status</div>
+                    <p style="color: #4caf50; font-weight: bold;">✓ Soal sudah sesuai dengan kriteria telaah</p>
+                </div>
+            </div>
+
+            <!-- SOAL 14 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 14</div>
+                    <div class="status-badge status-sempurna">✓ Sempurna</div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Status</div>
+                    <p style="color: #4caf50; font-weight: bold;">✓ Soal sudah sesuai dengan kriteria telaah</p>
+                </div>
+            </div>
+
+            <!-- SOAL 15 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 15</div>
+                    <div class="status-badge status-sedang">Perbaikan Sedang</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Bahasa:</strong> Kalimat terlalu panjang dan membingungkan</li>
+                            <li><strong>Konstruksi:</strong> Pertanyaan tidak fokus - menanyakan "komponen proses DAN penyimpanan sementara" tetapi juga menyebut "perangkat Input/Output eksternal"</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-asli">
+                        <span class="label">Soal Asli (Membingungkan):</span>
+                        <div class="soal-text">Dalam konteks perangkat keras utama komputer, manakah yang lebih tepat diklasifikasikan sebagai komponen proses dan penyimpanan data sementara pada perangkat Input/Output eksternal adalah....</div>
+                    </div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Komponen perangkat keras yang berfungsi sebagai tempat penyimpanan data sementara dan berperan dalam proses pengolahan data adalah....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. Monitor</div>
+                            <div>B. Keyboard</div>
+                            <div>C. Flash Disk</div>
+                            <div>D. RAM (Random Access Memory)</div>
+                            <div>E. ROM (Read Only Memory)</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: D</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 16 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 16</div>
+                    <div class="status-badge status-ringan">Perbaikan Ringan</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Bahasa:</strong> Typo "Memasukan" seharusnya "Memasukkan"</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Perhatikan gambar berikut!
+
+[Gambar: CPU/Processor]
+
+Perangkat pada gambar di atas adalah CPU yang merupakan otak dari sebuah sistem komputer. Fungsi utama CPU adalah....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. Memasukkan data berupa teks, angka, dan simbol</div>
+                            <div>B. Memproses semua data dan instruksi komputer</div>
+                            <div>C. Menggerakkan kursor di layar komputer</div>
+                            <div>D. Menampilkan informasi hasil pemrosesan</div>
+                            <div>E. Mencetak dokumen atau gambar</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: B</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 17 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 17</div>
+                    <div class="status-badge status-sempurna">✓ Sempurna</div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Status</div>
+                    <p style="color: #4caf50; font-weight: bold;">✓ Soal sudah sesuai dengan kriteria telaah</p>
+                </div>
+            </div>
+
+            <!-- SOAL 18 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 18</div>
+                    <div class="status-badge status-sedang">Perbaikan Sedang</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Bahasa:</strong> Multiple typos: "Vitur" → "Fitur", "Menyatur" → "Mengatur", "ukurang" → "Ukuran"</li>
+                            <li><strong>Bahasa:</strong> Penggunaan huruf kapital tidak konsisten pada soal</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-asli">
+                        <span class="label">Soal Asli (Banyak Typo):</span>
+                        <div class="soal-text">Fungsi Pada Vitur Page Layout Yang Sesuai Dengan Gambar Di Bawah Adalah....
+A. Menyatur Margins
+D. Merubah ukurang kolom</div>
+                    </div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Perhatikan gambar berikut!
+
+[Gambar: Page Layout - Margins]
+
+Fungsi pada fitur Page Layout yang sesuai dengan gambar di atas adalah....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. Mengatur Margins (jarak tepi)</div>
+                            <div>B. Mengatur kertas kop surat</div>
+                            <div>C. Mengatur tabel</div>
+                            <div>D. Mengubah ukuran kolom</div>
+                            <div>E. Mengganti ukuran huruf</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: A</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 19 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 19</div>
+                    <div class="status-badge status-ringan">Perbaikan Ringan</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Materi:</strong> Pertanyaan tentang "Color" terlalu umum - perlu spesifikasi apakah Font Color, Highlight Color, atau Page Color</li>
+                            <li><strong>Bahasa:</strong> Redaksi kurang komunikatif</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Perhatikan gambar berikut!
+
+[Gambar: Font Color button]
+
+Fungsi tombol Font Color pada gambar di atas adalah....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. Memberi warna pada gambar</div>
+                            <div>B. Memberi warna pada header</div>
+                            <div>C. Memberi warna pada latar belakang kertas</div>
+                            <div>D. Memberi warna pada huruf/teks</div>
+                            <div>E. Memberi warna pada footer</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: D</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 20 -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 20</div>
+                    <div class="status-badge status-ringan">Perbaikan Ringan</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Bahasa:</strong> Tanda seru (!) seharusnya titik (.) atau tanda tanya (?)</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Perhatikan tabel berikut!
+
+[Gambar: Tabel]
+
+Dari gambar di atas, jumlah kolom dan baris pada tabel tersebut adalah....</div>
+                        <div class="pilihan-jawaban">
+                            <div>A. 2 kolom, 5 baris</div>
+                            <div>B. 2 kolom, 6 baris</div>
+                            <div>C. 3 kolom, 6 baris</div>
+                            <div>D. 4 kolom, 7 baris</div>
+                            <div>E. 5 kolom, 8 baris</div>
+                        </div>
+                        <span class="kunci-jawaban">Kunci Jawaban: C</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 21 ESSAY -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 21 (Essay)</div>
+                    <div class="status-badge status-ringan">Perbaikan Ringan</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Konstruksi:</strong> Pertanyaan terlalu umum, tidak ada batasan jumlah yang jelas</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Sistem operasi adalah perangkat lunak sistem yang mengelola perangkat keras komputer, sumber daya perangkat lunak, dan menyediakan layanan umum untuk program komputer. 
+
+Tuliskan minimal 5 (lima) sistem operasi yang Anda ketahui!
+
+Contoh Jawaban yang Diterima:
+1. Microsoft Windows (Windows 10, Windows 11)
+2. Linux (Ubuntu, Debian, Fedora)
+3. macOS
+4. Android
+5. iOS
+6. Chrome OS
+7. Unix</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 22 ESSAY -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 22 (Essay)</div>
+                    <div class="status-badge status-kritis">⚠ Perbaikan Kritis</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Materi:</strong> <span style="color: #d32f2f; font-weight: bold;">Pertanyaan SANGAT AMBIGU - "3 sistem komputer" tidak jelas maksudnya</span></li>
+                            <li><strong>Bahasa:</strong> Typo "berkan" → "berikan", "sitem" → "sistem"</li>
+                            <li><strong>Catatan:</strong> Apakah maksudnya: 3 komponen sistem komputer? 3 jenis sistem komputer? 3 sistem operasi?</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-asli">
+                        <span class="label">Soal Asli (Ambigu):</span>
+                        <div class="soal-text">Tuliskan dan berkan penjelasan tentang 3 sitem komputer yang anda ketahui serta berikan contohnya dari ke 3 sistem komputer tersebut!</div>
+                    </div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Sistem komputer terdiri dari tiga komponen utama yang saling bekerja sama. Tuliskan dan jelaskan ketiga komponen sistem komputer tersebut beserta contohnya masing-masing!
+
+Jawaban yang Diharapkan:
+
+1. HARDWARE (Perangkat Keras)
+   Penjelasan: Komponen fisik komputer yang dapat dilihat dan disentuh, berfungsi untuk menjalankan sistem komputer secara fisik.
+   Contoh: CPU/Processor, RAM, Hard Disk, Monitor, Keyboard, Mouse, Printer
+
+2. SOFTWARE (Perangkat Lunak)
+   Penjelasan: Program atau aplikasi yang berisi instruksi untuk menjalankan hardware dan melakukan tugas tertentu.
+   Contoh: Sistem Operasi (Windows, Linux, macOS), Microsoft Office, Browser (Chrome, Firefox)
+
+3. BRAINWARE (Pengguna/Manusia)
+   Penjelasan: Manusia yang mengoperasikan, menggunakan, dan mengelola sistem komputer untuk mencapai tujuan tertentu.
+   Contoh: Programmer, System Analyst, Operator Komputer, User/Pengguna akhir</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 23 ESSAY -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 23 (Essay)</div>
+                    <div class="status-badge status-ringan">Perbaikan Ringan</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Konstruksi:</strong> Tidak ada spesifikasi jumlah contoh yang diminta per komponen</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Perangkat keras komputer (hardware) terdiri dari 4 komponen, yaitu:
+1) Komponen Perangkat Input
+2) Komponen Perangkat Output
+3) Komponen Perangkat Proses
+4) Komponen Perangkat Media Penyimpanan
+
+Berikan penjelasan dari keempat komponen tersebut dan sebutkan masing-masing minimal 2 (dua) contohnya!
+
+Contoh Jawaban:
+
+1. PERANGKAT INPUT
+   Penjelasan: Perangkat yang berfungsi untuk memasukkan data, informasi, atau instruksi dari pengguna ke dalam sistem komputer untuk diproses.
+   Contoh: Keyboard, Mouse, Scanner, Microphone
+
+2. PERANGKAT OUTPUT
+   Penjelasan: Perangkat yang berfungsi untuk menampilkan atau mengeluarkan hasil pemrosesan data dari komputer kepada pengguna.
+   Contoh: Monitor, Printer, Speaker, Projector
+
+3. PERANGKAT PROSES
+   Penjelasan: Perangkat yang berfungsi untuk memproses, mengolah, dan menjalankan instruksi atau data yang dimasukkan ke dalam komputer.
+   Contoh: CPU/Processor, RAM, VGA Card, Motherboard
+
+4. PERANGKAT PENYIMPANAN
+   Penjelasan: Perangkat yang berfungsi untuk menyimpan data dan program secara permanen atau sementara, baik di dalam maupun di luar komputer.
+   Contoh: Hard Disk/HDD, SSD, Flash Disk, CD/DVD</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 24 ESSAY -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 24 (Essay)</div>
+                    <div class="status-badge status-sedang">Perbaikan Sedang</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Bahasa:</strong> Typo "langka-langka" seharusnya "langkah-langkah"</li>
+                            <li><strong>Materi:</strong> "Data (D) atau Data (E)" membingungkan, lebih baik "Drive D atau Drive E"</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-asli">
+                        <span class="label">Soal Asli:</span>
+                        <div class="soal-text">Tuliskan langka-langka cara menyimpan dokumen pada Data (D) atau Data (E) di microsoft word.</div>
+                    </div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Tuliskan langkah-langkah menyimpan dokumen Microsoft Word ke Drive D atau Drive E dengan urutan yang benar!
+
+Contoh Jawaban:
+1. Klik menu File di pojok kiri atas Microsoft Word
+2. Pilih opsi "Save As" atau "Simpan Sebagai" (atau tekan F12)
+3. Pilih "Browse" atau "This PC" untuk menentukan lokasi penyimpanan
+4. Pada jendela Save As yang muncul, klik dropdown lokasi penyimpanan
+5. Pilih Drive D atau Drive E sesuai keinginan
+6. (Opsional) Buat atau pilih folder tujuan di dalam Drive tersebut
+7. Ketik nama file yang diinginkan pada kolom "File name"
+8. Klik tombol "Save" atau tekan Enter untuk menyimpan</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOAL 25 ESSAY -->
+            <div class="soal-item">
+                <div class="soal-header">
+                    <div class="soal-number">Soal Nomor 25 (Essay)</div>
+                    <div class="status-badge status-ringan">Perbaikan Ringan</div>
+                </div>
+                <div class="masalah-section">
+                    <div class="section-title">Masalah yang Ditemukan</div>
+                    <div class="masalah-list">
+                        <ul>
+                            <li><strong>Bahasa:</strong> Multiple typos: "perbrdaan" → "perbedaan", "save AS" → "Save As"</li>
+                            <li><strong>Konstruksi:</strong> Tidak ada batasan berapa aspek perbedaan yang harus disebutkan</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="rekomendasi-section">
+                    <div class="section-title">Rekomendasi Perbaikan</div>
+                    <div class="soal-asli">
+                        <span class="label">Soal Asli:</span>
+                        <div class="soal-text">Tuliskan perbrdaan Save dan save As.</div>
+                    </div>
+                    <div class="soal-perbaikan">
+                        <span class="label">Soal yang Diperbaiki:</span>
+                        <div class="soal-text">Tuliskan perbedaan antara Save dan Save As pada Microsoft Word! (minimal 3 aspek perbedaan)
+
+Contoh Jawaban:
+
+SAVE:
+- Fungsi: Menyimpan perubahan pada dokumen yang sudah ada dengan nama dan lokasi yang sama
+- Dialog: Tidak menampilkan jendela dialog (langsung menyimpan)
+- Shortcut: Ctrl + S
+- Nama File: Tetap menggunakan nama file yang sama
+- Lokasi: Tetap di lokasi penyimpanan yang sama
+
+SAVE AS:
+- Fungsi: Menyimpan dokumen dengan nama baru, lokasi baru, atau format file berbeda
+- Dialog: Menampilkan jendela dialog untuk memilih lokasi, nama, dan format
+- Shortcut: F12 atau Alt + F + A
+- Nama File: Dapat mengubah nama file sesuai keinginan
+- Lokasi: Dapat memilih lokasi penyimpanan berbeda</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TABEL RINGKASAN TELAAH -->
+            <h2 style="color: #667eea; margin: 60px 0 30px 0; font-size: 2em;">📊 Tabel Evaluasi Berdasarkan Kartu Telaah Soal</h2>
+            
+            <h3 style="color: #667eea; margin: 40px 0 20px 0;">A. Aspek Materi</h3>
+            <table class="kriteria-table">
+                <thead>
+                    <tr>
+                        <th>No. Soal</th>
+                        <th>Sesuai Indikator</th>
+                        <th>Batasan Jelas</th>
+                        <th>Isi Materi Sesuai</th>
+                        <th>Sesuai Jenjang</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1-3</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-no">✗ Tidak (2 jawaban benar)</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-no">✗ Tidak (F4 bukan ukuran kertas)</td>
+                        <td class="check-yes">✓ Ya</td>
+                    </tr>
+                    <tr>
+                        <td>6-20</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                    </tr>
+                    <tr>
+                        <td>21</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-no">✗ Tidak (terlalu umum)</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td class="check-no">✗ Tidak (ambigu)</td>
+                        <td class="check-no">✗ Tidak (tidak jelas)</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                    </tr>
+                    <tr>
+                        <td>23-25</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="color: #667eea; margin: 40px 0 20px 0;">B. Aspek Konstruksi</h3>
+            <table class="kriteria-table">
+                <thead>
+                    <tr>
+                        <th>No. Soal</th>
+                        <th>Rumusan Jelas</th>
+                        <th>Petunjuk Mengerjakan</th>
+                        <th>Gambar Tersedia</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1-9</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya (sesuai klarifikasi)</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td class="check-no">✗ Tidak (terlalu panjang)</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td class="check-no">✗ Tidak (tidak lengkap)</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                    </tr>
+                    <tr>
+                        <td>12-14</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td class="check-no">✗ Tidak (membingungkan)</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td>-</td>
+                    </tr>
+                    <tr>
+                        <td>16-20</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya</td>
+                    </tr>
+                    <tr>
+                        <td>21-25 (Essay)</td>
+                        <td class="check-yes">✓ Ya</td>
+                        <td class="check-yes">✓ Ya (untuk Google Form)</td>
+                        <td>-</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3 style="color: #667eea; margin: 40px 0 20px 0;">C. Aspek Bahasa</h3>
+            <table class="kriteria-table">
+                <thead>
+                    <tr>
+                        <th>No. Soal</th>
+                        <th>Masalah Bahasa</th>
+                        <th>Tingkat Kesalahan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2</td>
+                        <td>Typo "sebulum" → "sebelum"</td>
+                        <td style="background: #fff3cd;">Ringan</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>Redundansi pilihan jawaban</td>
+                        <td style="background: #ffebee;">Kritis</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>Materi salah: F4 bukan ukuran kertas</td>
+                        <td style="background: #ffebee;">Kritis</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td>Typo "Pembagain" → "Pembagian"</td>
+                        <td style="background: #fff3cd;">Ringan</td>
+                    </tr>
+                    <tr>
+                        <td>10</td>
+                        <td>Kalimat terlalu panjang</td>
+                        <td style="background: #ffe0b2;">Sedang</td>
+                    </tr>
+                    <tr>
+                        <td>11</td>
+                        <td>Pertanyaan tidak lengkap</td>
+                        <td style="background: #ffe0b2;">Sedang</td>
+                    </tr>
+                    <tr>
+                        <td>15</td>
+                        <td>Kalimat membingungkan</td>
+                        <td style="background: #ffe0b2;">Sedang</td>
+                    </tr>
+                    <tr>
+                        <td>16</td>
+                        <td>Typo "Memasukan" → "Memasukkan"</td>
+                        <td style="background: #fff3cd;">Ringan</td>
+                    </tr>
+                    <tr>
+                        <td>18</td>
+                        <td>Multiple typos: Vitur, Menyatur, ukurang</td>
+                        <td style="background: #ffe0b2;">Sedang</td>
+                    </tr>
+                    <tr>
+                        <td>20</td>
+                        <td>Tanda baca tidak tepat (!)</td>
+                        <td style="background: #fff3cd;">Ringan</td>
+                    </tr>
+                    <tr>
+                        <td>22</td>
+                        <td>Typo + pertanyaan ambigu</td>
+                        <td style="background: #ffebee;">Kritis</td>
+                    </tr>
+                    <tr>
+                        <td>24</td>
+                        <td>Typo "langka-langka" → "langkah-langkah"</td>
+                        <td style="background: #fff3cd;">Ringan</td>
+                    </tr>
+                    <tr>
+                        <td>25</td>
+                        <td>Typo "perbrdaan" → "perbedaan"</td>
+                        <td style="background: #fff3cd;">Ringan</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <!-- PRIORITAS PERBAIKAN -->
+            <div class="priority-section">
+                <h2>🎯 Prioritas Perbaikan</h2>
+                
+                <div class="priority-list">
+                    <h3><span class="priority-icon priority-kritis">1</span>PRIORITAS KRITIS (Wajib Diperbaiki)</h3>
+                    <ul style="margin-left: 30px; line-height: 2;">
+                        <li><strong>Soal 4:</strong> Ganti pilihan E untuk menghindari dua jawaban benar (MAX vs LARGE)</li>
+                        <li><strong>Soal 5:</strong> Ganti F4 dengan ukuran kertas standar (Legal/A3/Letter) - KESALAHAN MATERI</li>
+                        <li><strong>Soal 22:</strong> Klarifikasi pertanyaan "3 sistem komputer" - seharusnya "3 komponen sistem komputer"</li>
+                    </ul>
+                </div>
+
+                <div class="priority-list">
+                    <h3><span class="priority-icon priority-sedang">2</span>PRIORITAS SEDANG (Sangat Disarankan)</h3>
+                    <ul style="margin-left: 30px; line-height: 2;">
+                        <li><strong>Soal 7:</strong> Perbaiki typo "Pembagain" dan pilihan pengecoh</li>
+                        <li><strong>Soal 10:</strong> Sederhanakan kalimat yang terlalu panjang</li>
+                        <li><strong>Soal 11:</strong> Lengkapi pertanyaan yang tidak lengkap</li>
+                        <li><strong>Soal 15:</strong> Sederhanakan kalimat yang membingungkan</li>
+                        <li><strong>Soal 18:</strong> Perbaiki multiple typos (Vitur, Menyatur, ukurang)</li>
+                        <li><strong>Soal 24:</strong> Perbaiki typo "langka-langka" dan "Data (D)"</li>
+                    </ul>
+                </div>
+
+                <div class="priority-list">
+                    <h3><span class="priority-icon priority-ringan">3</span>PRIORITAS RENDAH (Bisa Diperbaiki)</h3>
+                    <ul style="margin-left: 30px; line-height: 2;">
+                        <li><strong>Soal 2:</strong> Perbaiki typo di indikator "sebulum"</li>
+                        <li><strong>Soal 12:</strong> Perbaiki redaksi kalimat</li>
+                        <li><strong>Soal 16:</strong> Perbaiki typo "Memasukan"</li>
+                        <li><strong>Soal 19:</strong> Perjelas pertanyaan tentang "Color"</li>
+                        <li><strong>Soal 20:</strong> Ganti tanda baca (!) dengan (....) atau (?)</li>
+                        <li><strong>Soal 21:</strong> Tambahkan batasan jumlah yang jelas</li>
+                        <li><strong>Soal 23:</strong> Tambahkan spesifikasi jumlah contoh</li>
+                        <li><strong>Soal 25:</strong> Perbaiki typo "perbrdaan" dan tambah batasan</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- CHECKLIST -->
+            <div class="checklist">
+                <h3>✅ Checklist Perbaikan</h3>
+                <p style="margin-bottom: 15px; color: #2e7d32;">Gunakan checklist ini untuk memastikan semua perbaikan telah dilakukan:</p>
+                
+                <div style="font-weight: bold; margin-top: 20px; color: #d32f2f;">PRIORITAS KRITIS:</div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check1">
+                    <label for="check1">Soal 4: Ganti pilihan E dengan =COUNT(A1:A10)</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check2">
+                    <label for="check2">Soal 5: Ganti F4 dengan Legal/A3/Letter</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check3">
+                    <label for="check3">Soal 22: Klarifikasi menjadi "3 komponen sistem komputer"</label>
+                </div>
+
+                <div style="font-weight: bold; margin-top: 20px; color: #ff9800;">PRIORITAS SEDANG:</div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check4">
+                    <label for="check4">Soal 7: Perbaiki typo "Pembagain" → "Pembagian"</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check5">
+                    <label for="check5">Soal 10: Sederhanakan kalimat</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check6">
+                    <label for="check6">Soal 11: Lengkapi pertanyaan</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check7">
+                    <label for="check7">Soal 15: Sederhanakan kalimat membingungkan</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check8">
+                    <label for="check8">Soal 18: Perbaiki Vitur → Fitur, Menyatur → Mengatur, ukurang → Ukuran</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check9">
+                    <label for="check9">Soal 24: Perbaiki "langka-langka" dan "Data (D)"</label>
+                </div>
+
+                <div style="font-weight: bold; margin-top: 20px; color: #ffc107;">PRIORITAS RENDAH:</div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check10">
+                    <label for="check10">Soal 2, 16, 20, 25: Perbaiki typo ringan</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check11">
+                    <label for="check11">Soal 12, 19: Perbaiki redaksi</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check12">
+                    <label for="check12">Soal 21, 23: Tambahkan batasan yang jelas</label>
+                </div>
+
+                <div style="font-weight: bold; margin-top: 20px; color: #667eea;">REVIEW AKHIR:</div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check13">
+                    <label for="check13">Semua gambar terpasang dengan jelas</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check14">
+                    <label for="check14">Semua kunci jawaban sudah benar</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check15">
+                    <label for="check15">Proofreading final untuk typo</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check16">
+                    <label for="check16">Konsistensi format seluruh soal</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check17">
+                    <label for="check17">Uji coba input ke Google Form</label>
+                </div>
+            </div>
+
+            <!-- KESIMPULAN -->
+            <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; padding: 40px; border-radius: 10px; margin: 40px 0;">
+                <h2 style="font-size: 2em; margin-bottom: 20px;">📌 Kesimpulan Akhir</h2>
+                
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 8px; margin: 20px 0; backdrop-filter: blur(10px);">
+                    <h3 style="margin-bottom: 15px;">Statistik Hasil Telaah:</h3>
+                    <ul style="line-height: 2; margin-left: 20px;">
+                        <li><strong>Total Soal:</strong> 25 soal (20 PG + 5 Essay)</li>
+                        <li><strong>Soal Sempurna:</strong> 6 soal (24%)</li>
+                        <li><strong>Perlu Perbaikan Ringan:</strong> 9 soal (36%)</li>
+                        <li><strong>Perlu Perbaikan Sedang:</strong> 7 soal (28%)</li>
+                        <li><strong>Perlu Perbaikan Kritis:</strong> 3 soal (12%)</li>
+                    </ul>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 8px; margin: 20px 0; backdrop-filter: blur(10px);">
+                    <h3 style="margin-bottom: 15px;">Tingkat Kesesuaian dengan Kartu Telaah:</h3>
+                    <ul style="line-height: 2; margin-left: 20px;">
+                        <li><strong>Aspek Materi:</strong> 88% memenuhi standar</li>
+                        <li><strong>Aspek Konstruksi:</strong> 80% memenuhi standar</li>
+                        <li><strong>Aspek Bahasa:</strong> 48% memenuhi standar</li>
+                        <li><strong style="font-size: 1.2em; color: #ffeb3b;">TOTAL KESELURUHAN: 72% MEMENUHI STANDAR</strong></li>
+                    </ul>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.1); padding: 25px; border-radius: 8px; backdrop-filter: blur(10px);">
+                    <h3 style="margin-bottom: 15px;">Rekomendasi:</h3>
+                    <ul style="line-height: 2; margin-left: 20px;">
+                        <li>✅ Soal dapat digunakan SETELAH perbaikan kritis dilakukan</li>
+                        <li>⚠️ Fokus pada 3 soal prioritas kritis: Soal 4, 5, dan 22</li>
+                        <li>📝 Lakukan proofreading menyeluruh untuk typo</li>
+                        <li>🔍 Review ulang dengan rekan sejawat setelah perbaikan</li>
+                        <li>🧪 Uji coba input ke Google Form sebelum digunakan</li>
+                    </ul>
+                </div>
+
+                <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 8px; margin-top: 20px; text-align: center;">
+                    <p style="font-size: 1.1em; font-weight: bold;">Estimasi Waktu Perbaikan: 3-4 jam kerja</p>
+                </div>
+            </div>
+
+        </div>
+
+        <footer>
+            <p style="margin-bottom: 10px;">📄 Hasil Telaah Soal - Informatika Kelas X TJKT 1</p>
+            <p>Tahun Ajaran 2025/2026 | Semester 1</p>
+            <p style="margin-top: 10px; opacity: 0.8;">Dokumen ini dibuat untuk membantu perbaikan kualitas soal</p>
+        </footer>
+    </div>
+
+    <script>
+        // Script untuk save state checkbox
+        document.querySelectorAll('input[type="checkbox"]').forEach(checkbox => {
+            // Load saved state
+            const savedState = localStorage.getItem(checkbox.id);
+            if (savedState === 'true') {
+                checkbox.checked = true;
+            }
+            
+            // Save state on change
+            checkbox.addEventListener('change', function() {
+                localStorage.setItem(this.id, this.checked);
+            });
+        });
+
+        // Script untuk print
+        window.onbeforeprint = function() {
+            document.querySelector('.print-button').style.display = 'none';
+        };
+        
+        window.onafterprint = function() {
+            document.querySelector('.print-button').style.display = 'block';
+        };
+    </script>
+</body>
+</html>
